@@ -1,0 +1,20 @@
+# Abaikan data database dan data volume odoo bawaan docker (jika terbuat di folder lokal)
+odoo-web-data/
+odoo-db-data/
+
+# Abaikan file konfigurasi docker
+docker-compose.yml
+
+# Abaikan python cache yang otomatis terbuat saat running odoo
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Abaikan file log
+*.log
+
+# Abaikan file konfigurasi OS dan text editor
+.DS_Store
+.idea/
+.vscode/
