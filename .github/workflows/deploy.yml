@@ -1,0 +1,31 @@
+name: Deploy Odoo Custom Addons to Server
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository Kode
+        uses: actions/checkout@v4
+
+      - name: Jalankan Perintah SSH ke PC Server dan Pull Kode
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 22
+          script: |
+            # Pindah ke folder projek odoo di PC Server (akan kita buat nanti)
+            cd ~/projek-odoo-server/custom_addons
+
+            # Tarik perubahan kode terbaru dari GitHub
+            git pull origin main
+
+            # Restart kontainer odoo agar modul barunya terbaca oleh sistem
+            docker compose restart web
